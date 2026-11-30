@@ -1,5 +1,0 @@
-allow hal_dms_default vendor_data_file:file create_file_perms;
-binder_call(hal_dms_default, audioserver)
-binder_call(hal_dms_default, system_server)
-hal_client_domain(audioserver, hal_dms)
-hal_client_domain(system_server, hal_dms)
