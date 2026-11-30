@@ -23,6 +23,17 @@ PRODUCT_MODEL := AC2003
 
 PRODUCT_GMS_CLIENTID_BASE := android-oneplus
 
+# LunarisOS
+LUNARIS_BUILD_TYPE := OFFICIAL
+WITH_GMS := true
+TARGET_ENABLE_BLUR := true
+TARGET_LOW_END_BLUR := true
+TARGET_SUPPORTED_REFRESH_RATES := 60,90
+TARGET_BOOT_ANIMATION_RES := 1080
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.maintainer=NoEscape.exe
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="Nord-user 12 RKQ1.211119.001 Q.202510131819:user release-keys" \
     BuildFingerprint=OnePlus/Nord/Nord:12/RKQ1.211119.001/Q.202510131819:user/release-keys \
