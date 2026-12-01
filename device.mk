@@ -11,6 +11,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 PRODUCT_PACKAGES += \
     KeyHandler
 
+# LunarisDolby
+PRODUCT_PACKAGES += \
+    LunarisDolby
+
 # ART
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
