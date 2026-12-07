@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) 2017-2019 The LineageOS Project
+<!-- Copyright (C) 2017-2025 The LineageOS Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -15,7 +15,13 @@
 -->
 
 <permissions>
-    <privapp-permissions package="org.lineageos.device.settings">
-        <permission name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <privapp-permissions package="org.lineageos.settings.device">
+        <permission name="android.permission.ACCESS_FPS_COUNTER" />
+        <permission name="android.permission.INTERACT_ACROSS_USERS" />
+        <permission name="android.permission.PACKAGE_USAGE_STATS" />
+        <permission name="android.permission.QUERY_ALL_PACKAGES" />
+        <permission name="android.permission.RECEIVE_BOOT_COMPLETED" />
+        <permission name="android.permission.WRITE_SETTINGS" />
+        <permission name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
     </privapp-permissions>
 </permissions>

@@ -7,9 +7,10 @@
 # A/B
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 
-# Alert slider
+# Alert slider / Device settings
 PRODUCT_PACKAGES += \
-    KeyHandler
+    DeviceSettings \
+    tri-state-key-calibrate
 
 # LunarisDolby
 PRODUCT_PACKAGES += \

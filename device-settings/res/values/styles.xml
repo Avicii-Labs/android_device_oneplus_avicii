@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <!-- root marker style -->
     <style name="GameBar" />
 
@@ -44,7 +43,6 @@
         <item name="android:gravity">end|center_vertical</item>
         <item name="android:textAlignment">viewEnd</item>
         <item name="android:includeFontPadding">false</item>
-        <!-- defensive: ensure end-padding/margin don't interfere -->
         <item name="android:layout_marginEnd">0dp</item>
         <item name="android:paddingEnd">0dp</item>
     </style>
@@ -67,10 +65,8 @@
         <item name="android:typeface">monospace</item>
     </style>
 
-    <!-- (no label, full width, right-aligned) - uses weight so it aligns with other values -->
-    <style name="GameBar.Value.FullWidth" parent="GameBar.Value" >
-        <!-- inherits weight behavior from GameBar.Value -->
-    </style>
+    <!-- Full width value -->
+    <style name="GameBar.Value.FullWidth" parent="GameBar.Value" />
 
     <!-- Style for rows (horizontal LinearLayouts) -->
     <style name="GameBar.Row">
@@ -82,7 +78,7 @@
         <item name="android:layout_marginBottom">@dimen/game_bar_margin_small</item>
     </style>
 
-    <!-- CPU core rows extend the base and only override/add what differs -->
+    <!-- CPU core rows -->
     <style name="GameBar.Row.CpuCore" parent="GameBar.Row">
         <item name="android:layout_marginTop">@dimen/game_bar_margin_xsmall</item>
         <item name="android:layout_marginBottom">@dimen/game_bar_margin_xsmall</item>
@@ -116,4 +112,8 @@
         <item name="android:windowFullscreen">false</item>
     </style>
 
+    <!-- Alert Slider Dialog theme -->
+    <style name="alert_slider_theme" parent="@*android:style/Theme.DeviceDefault.SystemUI">
+        <item name="android:windowIsFloating">true</item>
+    </style>
 </resources>

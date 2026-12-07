@@ -13,7 +13,7 @@
             android:summary="@string/bypass_charging_summary"
             android:persistent="false" />
 
-        <org.lineageos.device.settings.preferences.CustomSeekBarPreference
+        <org.lineageos.settings.device.preferences.CustomSeekBarPreference
             android:key="bypass_charging_target"
             android:title="@string/bypass_charging_target_title"
             android:summary="@string/bypass_charging_target_summary"

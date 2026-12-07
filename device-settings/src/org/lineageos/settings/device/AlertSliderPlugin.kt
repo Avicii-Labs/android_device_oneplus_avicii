@@ -1,0 +1,199 @@
+/*
+ * SPDX-FileCopyrightText: 2019 CypherOS
+ * SPDX-FileCopyrightText: 2014-2020 Paranoid Android
+ * SPDX-FileCopyrightText: 2023-2026 The LineageOS Project
+ * SPDX-FileCopyrightText: 2023 Yet Another AOSP Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package org.lineageos.settings.device
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.display.AmbientDisplayConfiguration
+import android.os.Handler
+import android.os.Looper
+import android.os.Message
+import android.os.UserHandle
+import android.view.View
+import com.android.systemui.plugins.OverlayPlugin
+import com.android.systemui.plugins.annotations.Requires
+
+@Requires(target = OverlayPlugin::class, version = OverlayPlugin.VERSION)
+class AlertSliderPlugin : OverlayPlugin {
+    private lateinit var ambientConfig: AmbientDisplayConfiguration
+    private lateinit var pluginContext: Context
+    private lateinit var handler: NotificationHandler
+    private val dialogLock = Any()
+
+    private data class NotificationInfo(
+        val position: Int,
+        val mode: Int,
+        val packageName: String? = null,
+    )
+
+    private val updateReceiver: BroadcastReceiver =
+        object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                when (intent.action) {
+                    Intent.ACTION_CONFIGURATION_CHANGED -> {
+                        synchronized(dialogLock) { handler.sendEmptyMessage(MSG_DIALOG_RECREATE) }
+                    }
+                    Constants.ACTION_UPDATE_SLIDER_POSITION -> {
+                        synchronized(dialogLock) {
+                            val mode = intent.getIntExtra(Constants.EXTRA_SLIDER_POSITION_VALUE, NONE)
+                            if (mode == NONE || mode <= 0) return
+
+                            // Constants uses 0=top, 1=middle, 2=bottom; AlertSliderDialog uses 1, 2, 3
+                            val pos = intent.getIntExtra(Constants.EXTRA_SLIDER_POSITION, 2) + 1
+                            val pkg = intent.getStringExtra(Constants.EXTRA_SLIDER_PACKAGE)
+
+                            handler
+                                .obtainMessage(
+                                    MSG_DIALOG_UPDATE,
+                                    NotificationInfo(pos, mode, pkg),
+                                )
+                                .sendToTarget()
+                            handler.sendEmptyMessage(MSG_DIALOG_SHOW)
+                        }
+                    }
+                }
+            }
+        }
+
+    override fun onCreate(context: Context, plugin: Context) {
+        ambientConfig = AmbientDisplayConfiguration(context)
+        pluginContext = plugin
+        handler = NotificationHandler(plugin, context)
+
+        val filter =
+            IntentFilter().apply {
+                addAction(Intent.ACTION_CONFIGURATION_CHANGED)
+                addAction(Constants.ACTION_UPDATE_SLIDER_POSITION)
+            }
+        plugin.registerReceiver(updateReceiver, filter, Context.RECEIVER_EXPORTED)
+    }
+
+    override fun onDestroy() {
+        pluginContext.unregisterReceiver(updateReceiver)
+    }
+
+    override fun setup(statusBar: View?, navBar: View?) {}
+
+    private inner class NotificationHandler(
+        var context: Context,
+        private var sysuiContext: Context,
+    ) : Handler(Looper.getMainLooper()) {
+        private var dialog = AlertSliderDialog(context, sysuiContext)
+        private var currDensity = context.resources.configuration.densityDpi
+        private var currRotation = context.display.rotation
+        private var currSmallestWidth = context.resources.configuration.smallestScreenWidthDp
+        private var currUIMode = context.resources.configuration.uiMode
+        private var lastInfo: NotificationInfo? = null
+        private var showing = false
+            set(value) {
+                synchronized(dialogLock) {
+                    if (field != value) {
+                        removeMessages(MSG_DIALOG_SHOW)
+                        removeMessages(MSG_DIALOG_DISMISS)
+                        removeMessages(MSG_DIALOG_RESET)
+
+                        if (value) {
+                            handleResetTimeout()
+                            launchDozePulse()
+                            dialog.show()
+                        } else {
+                            dialog.dismiss()
+                        }
+                    }
+                    field = value
+                }
+            }
+
+        override fun handleMessage(msg: Message) =
+            when (msg.what) {
+                MSG_DIALOG_SHOW -> handleShow()
+                MSG_DIALOG_DISMISS -> handleDismiss()
+                MSG_DIALOG_RESET -> handleResetTimeout()
+                MSG_DIALOG_UPDATE -> handleUpdate(msg.obj as NotificationInfo)
+                MSG_DIALOG_RECREATE -> handleRecreate()
+                else -> {}
+            }
+
+        private fun handleShow() {
+            showing = true
+        }
+
+        private fun handleDismiss() {
+            showing = false
+        }
+
+        private fun handleResetTimeout() {
+            synchronized(dialogLock) {
+                removeMessages(MSG_DIALOG_DISMISS)
+                sendMessageDelayed(
+                    handler.obtainMessage(MSG_DIALOG_DISMISS, MSG_DIALOG_RESET, 0),
+                    DIALOG_TIMEOUT,
+                )
+            }
+        }
+
+        private fun handleUpdate(info: NotificationInfo) {
+            synchronized(dialogLock) {
+                lastInfo = info
+                handleResetTimeout()
+                launchDozePulse()
+                dialog.setState(info.position, info.mode, info.packageName)
+            }
+        }
+
+        private fun handleRecreate() {
+            val config = context.resources.configuration
+            val density = config.densityDpi
+            val rotation = context.display.rotation
+            val smallestWidth = config.smallestScreenWidthDp
+            val uiMode = config.uiMode
+
+            val densityChanged = density != currDensity
+            val layoutChanged = smallestWidth != currSmallestWidth
+            val rotationChanged = rotation != currRotation
+            val themeChanged = uiMode != currUIMode
+            if (densityChanged || layoutChanged || rotationChanged || themeChanged) {
+                val wasShowing = showing
+
+                showing = false
+                dialog = AlertSliderDialog(context, sysuiContext)
+                lastInfo?.let { dialog.setState(it.position, it.mode, it.packageName) }
+
+                if (wasShowing) {
+                    showing = true
+                }
+
+                currDensity = density
+                currRotation = rotation
+                currSmallestWidth = smallestWidth
+                currUIMode = uiMode
+            }
+        }
+
+        private fun launchDozePulse() {
+            if (ambientConfig.pulseOnNotificationEnabled(UserHandle.USER_CURRENT)) {
+                context.sendBroadcastAsUser(Intent(DOZE_INTENT), UserHandle.CURRENT)
+            }
+        }
+    }
+
+    companion object {
+        private const val DOZE_INTENT = "com.android.systemui.doze.pulse"
+
+        private const val MSG_DIALOG_SHOW = 1
+        private const val MSG_DIALOG_DISMISS = 2
+        private const val MSG_DIALOG_RESET = 3
+        private const val MSG_DIALOG_UPDATE = 4
+        private const val MSG_DIALOG_RECREATE = 5
+        private const val DIALOG_TIMEOUT = 3000L
+
+        private const val NONE = -1
+    }
+}

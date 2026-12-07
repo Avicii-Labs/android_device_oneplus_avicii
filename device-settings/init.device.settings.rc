@@ -1,18 +1,25 @@
 on boot
-    # Charger nodes (cool_down) are commonized in sm8750-common ueventd.oplus.rc
-    # and chowned by the charger driver when the attr is created. The boot
-    # trigger fires before the driver registers the node, so a chown here is
-    # inert. The display nodes below already exist here.
-    # Display
-    chown system system /sys/kernel/oplus_display/pwm_onepulse
-    chmod 0666 /sys/kernel/oplus_display/pwm_onepulse
-    chown system system /sys/kernel/oplus_display/hbm_max
-    chmod 0664 /sys/kernel/oplus_display/hbm_max
-    # Panel test-TE counter (real DDIC refresh rate); DeviceSettingsService
-    # writes 1 at boot to enable the irq, GameBar FPS meter reads the rate
-    chown system system /sys/kernel/oplus_display/test_te
-    chmod 0664 /sys/kernel/oplus_display/test_te
-    # ADFR min fps request (0 = dynamic LTPO, N = fixed); written by
-    # RefreshRateMonitorService alongside the MIN/PEAK refresh rate settings
-    chown system system /sys/kernel/oplus_display/min_fps
-    chmod 0664 /sys/kernel/oplus_display/min_fps
+    # Display (sm7250 / avicii)
+    chown system system /sys/kernel/oplus_display/dimlayer_bl_en
+    chmod 0664 /sys/kernel/oplus_display/dimlayer_bl_en
+    chown system system /sys/kernel/oplus_display/hbm
+    chmod 0664 /sys/kernel/oplus_display/hbm
+
+    # Touchpanel (Goodix GT9886 on avicii)
+    chown system system /proc/touchpanel/game_switch_enable
+    chmod 0666 /proc/touchpanel/game_switch_enable
+    chown system system /proc/touchpanel/oplus_tp_limit_enable
+    chmod 0664 /proc/touchpanel/oplus_tp_limit_enable
+
+    # Charger nodes (cool_down / mmi_charging_enable)
+    chown system system /sys/class/oplus_chg/battery/cool_down
+    chmod 0664 /sys/class/oplus_chg/battery/cool_down
+    chown system system /sys/class/oplus_chg/battery/mmi_charging_enable
+    chmod 0660 /sys/class/oplus_chg/battery/mmi_charging_enable
+
+on property:sys.boot_completed=1
+    # Re-apply charger ownership in case oplus_chg sysfs attrs registered after boot trigger
+    chown system system /sys/class/oplus_chg/battery/cool_down
+    chmod 0664 /sys/class/oplus_chg/battery/cool_down
+    chown system system /sys/class/oplus_chg/battery/mmi_charging_enable
+    chmod 0660 /sys/class/oplus_chg/battery/mmi_charging_enable

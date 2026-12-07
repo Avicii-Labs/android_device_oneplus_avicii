@@ -1,21 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
      Copyright (C) 2021-2024 crDroid Android Project
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-          http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
+     SPDX-License-Identifier: Apache-2.0
 -->
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:settings="http://schemas.android.com/apk/res/org.lineageos.device.settings">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
     <PreferenceCategory
         android:key="slider"
@@ -79,14 +67,14 @@
         android:title="@string/display_category_title">
 
         <SwitchPreferenceCompat
-            android:icon="@drawable/ic_pwm"
-            android:key="onepulse_pwm"
-            android:summary="@string/onepulse_pwm_mode_summary"
-            android:title="@string/onepulse_pwm_mode_title" />
+            android:icon="@drawable/ic_dc_dimming"
+            android:key="dc_dimming"
+            android:summary="@string/dc_dimming_summary"
+            android:title="@string/dc_dimming_title" />
 
         <SwitchPreferenceCompat
             android:icon="@drawable/ic_hbm"
-            android:key="hbm_max"
+            android:key="hbm"
             android:title="@string/hbm_title"
             android:summary="@string/hbm_summary" />
 
@@ -96,23 +84,6 @@
             android:defaultValue="true"
             android:title="@string/sunlight_boost_title"
             android:summary="@string/sunlight_boost_summary" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="vibration_category"
-        android:title="@string/vibration_category_title">
-
-        <ListPreference
-            android:key="haptic_profile"
-            android:icon="@drawable/ic_vibration"
-            android:title="@string/haptic_profile_title"
-            android:dialogTitle="@string/haptic_profile_title"
-            android:entries="@array/haptic_profile_entries"
-            android:entryValues="@array/haptic_profile_values"
-            android:defaultValue="op13crisp"
-            android:summary="%s" />
-
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -124,7 +95,7 @@
             android:icon="@drawable/ic_bypass_charging"
             android:title="@string/bypass_charging_title"
             android:summary="@string/bypass_charging_summary"
-            android:fragment="org.lineageos.device.settings.bypasschrg.BypassChargingFragment" />
+            android:fragment="org.lineageos.settings.device.bypasschrg.BypassChargingFragment" />
 
         <ListPreference
             android:key="charging_speed"
@@ -135,25 +106,31 @@
             android:entryValues="@array/charging_speed_values"
             android:defaultValue="default"
             android:summary="%s" />
-
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="gaming"
         android:title="@string/gaming_category_title">
 
-        <Preference
-            android:key="refresh_rate"
-            android:icon="@drawable/ic_refresh_rate"
-            android:title="@string/refresh_rate_app_title"
-            android:summary="@string/refresh_rate_app_summary"
-            android:fragment="org.lineageos.device.settings.refreshrate.RefreshRateFragment" />
+        <SwitchPreferenceCompat
+            android:key="game_touch_mode"
+            android:icon="@drawable/ic_vibration"
+            android:title="@string/game_touch_mode_title"
+            android:summary="@string/game_touch_mode_summary"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="touch_edge_limit"
+            android:icon="@drawable/ic_slider"
+            android:title="@string/touch_edge_limit_title"
+            android:summary="@string/touch_edge_limit_summary"
+            android:defaultValue="false" />
 
         <Preference
             android:key="game_bar"
             android:icon="@drawable/ic_game_bar"
             android:title="@string/game_bar_title"
             android:summary="@string/game_bar_summary"
-            android:fragment="org.lineageos.device.settings.gamebar.GameBarFragment" />
+            android:fragment="org.lineageos.settings.device.gamebar.GameBarFragment" />
     </PreferenceCategory>
 </PreferenceScreen>

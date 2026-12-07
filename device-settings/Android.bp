@@ -1,5 +1,5 @@
 //
-// Copyright (C) 2017-2022 The LineageOS Project
+// Copyright (C) 2017-2025 The LineageOS Project
 //
 // SPDX-License-Identifier: Apache-2.0
 //
@@ -7,7 +7,10 @@
 android_app {
     name: "DeviceSettings",
 
-    srcs: ["src/**/*.java"],
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
     resource_dirs: ["res"],
     certificate: "platform",
     platform_apis: true,
@@ -15,9 +18,11 @@ android_app {
     privileged: true,
     init_rc: ["init.device.settings.rc"],
 
+    libs: ["SystemUIPluginLib"],
     static_libs: [
         "SettingsLib",
         "org.lineageos.platform.internal",
+        "org.lineageos.settings.resources",
     ],
 
     required: [

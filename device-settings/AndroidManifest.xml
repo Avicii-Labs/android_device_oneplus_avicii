@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      Copyright (C) 2014-2015 The CyanogenMod Project
-     Copyright (C) 2018 The LineageOS Project
+     Copyright (C) 2018-2025 The LineageOS Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -18,21 +18,25 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:tools="http://schemas.android.com/tools"
           android:sharedUserId="android.uid.system"
-          package="org.lineageos.device.settings"
+          package="org.lineageos.settings.device"
           android:versionCode="1"
-          android:versionName="1.0" >
+          android:versionName="1.0">
 
-    <uses-permission android:name="android.permission.INJECT_EVENTS"/>
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
-    <uses-permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
+    <uses-permission android:name="android.permission.ACCESS_FPS_COUNTER" />
+    <uses-permission android:name="android.permission.INJECT_EVENTS" />
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="com.android.systemui.permission.PLUGIN" />
+    <uses-permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
 
-    <protected-broadcast android:name="org.lineageos.device.settings.UPDATE_SLIDER_SETTINGS" />
-    <protected-broadcast android:name="org.lineageos.device.settings.UPDATE_SLIDER_POSITION" />
-    <protected-broadcast android:name="org.lineageos.device.settings.action.BOOST_CHARGING" />
+    <protected-broadcast android:name="com.android.systemui.doze.pulse" />
+    <protected-broadcast android:name="org.lineageos.settings.device.UPDATE_SLIDER_SETTINGS" />
+    <protected-broadcast android:name="org.lineageos.settings.device.UPDATE_SLIDER_POSITION" />
 
     <application
         android:icon="@drawable/ic_logo"
@@ -53,7 +57,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Main Device Settings Service (always running) -->
+        <!-- Main Device Settings Service -->
         <service
             android:name=".DeviceSettingsService"
             android:enabled="true"
@@ -92,6 +96,15 @@
                 android:value="grey" />
         </activity>
 
+        <!-- Alert slider plugin (SystemUI overlay) -->
+        <service
+            android:name=".AlertSliderPlugin"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.android.systemui.action.PLUGIN_OVERLAY" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".KeyHandler"
             android:permission="KeyHandlerService"
@@ -107,12 +120,12 @@
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
-            tools:replace="android:authorities"/>
+            tools:replace="android:authorities" />
 
         <!-- Search Provider -->
         <provider
             android:name=".ConfigPanelSearchIndexablesProvider"
-            android:authorities="org.lineageos.device.settings.provider"
+            android:authorities="org.lineageos.settings.device.provider"
             android:multiprocess="false"
             android:grantUriPermissions="true"
             android:permission="android.permission.READ_SEARCH_INDEXABLES"
@@ -131,15 +144,6 @@
                 android:name="com.android.settings.summary"
                 android:resource="@string/bypass_charging_summary" />
         </activity>
-
-        <!-- Charging boost from the SystemUI charging ring -->
-        <receiver android:name=".fastcharge.FastChargeBoostReceiver"
-            android:permission="android.permission.STATUS_BAR_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="org.lineageos.device.settings.action.BOOST_CHARGING" />
-            </intent-filter>
-        </receiver>
 
         <!-- Bypass charging manager -->
         <service
@@ -205,7 +209,7 @@
 
         <!-- HBM Quick Settings Tile -->
         <service
-            android:name="org.lineageos.device.settings.display.HbmTile"
+            android:name=".display.HbmTile"
             android:label="@string/hbm_title"
             android:icon="@drawable/ic_hbm"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
@@ -215,59 +219,16 @@
             </intent-filter>
         </service>
 
-        <!-- PWM Quick Settings Tile -->
+        <!-- DC Dimming Quick Settings Tile -->
         <service
-            android:name="org.lineageos.device.settings.display.PwmTile"
-            android:label="@string/onepulse_pwm_mode_title"
-            android:icon="@drawable/ic_pwm"
+            android:name=".display.DcDimmingTile"
+            android:label="@string/dc_dimming_title"
+            android:icon="@drawable/ic_dc_dimming"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
-        </service>
-
-        <!-- Refresh rate activity -->
-        <activity android:name=".refreshrate.RefreshRateActivity"
-            android:label="@string/refresh_rate_app_title"
-            android:theme="@style/Theme.SubSettingsBase.Expressive"
-            android:exported="true">
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/refresh_rate_app_summary" />
-        </activity>
-
-        <!-- Refresh Rate Monitor Service -->
-        <service
-            android:name=".refreshrate.RefreshRateMonitorService"
-            android:enabled="true"
-            android:exported="false" />
-
-        <!-- Refresh Rate QS Tile Service -->
-        <service
-            android:name=".refreshrate.RefreshRateTile"
-            android:icon="@drawable/ic_refresh_rate"
-            android:label="@string/refresh_rate_title"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
-
-        <!-- LTPO QS Tile Service -->
-        <service
-            android:name=".refreshrate.LtpoTile"
-            android:icon="@drawable/ic_ltpo"
-            android:label="@string/ltpo_tile_label"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
-                android:value="true" />
         </service>
 
         <!-- Charging Speed QS Tile Service -->

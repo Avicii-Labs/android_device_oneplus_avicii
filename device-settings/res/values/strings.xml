@@ -1,22 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Copyright (C) 2016-2023 crDroid Android Project
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-        http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
+    SPDX-License-Identifier: Apache-2.0
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="device_title">Dodge Hub</string>
-    <string name="device_summary">Extra settings for OnePlus 13</string>
+    <string name="device_title">Nord Hub</string>
+    <string name="device_summary">Extra settings for OnePlus Nord</string>
 
     <!-- Notification slider -->
     <string name="notification_slider_category_title">Alert slider</string>
@@ -55,27 +44,42 @@
     <string name="notification_slider_ringer_vibrate">Vibrate</string>
     <string name="notification_slider_ringer_silent">Silent</string>
 
-    <!-- Gaming category -->
-    <string name="gaming_category_title">Gaming</string>
+    <!-- Alert slider popup labels for extended modes -->
+    <string name="alert_slider_mode_torch_blink">Torch blink</string>
+    <string name="alert_slider_mode_brightness_auto">Auto brightness</string>
+    <string name="alert_slider_mode_brightness_brightest">Max brightness</string>
+    <string name="alert_slider_mode_brightness_darkest">Min brightness</string>
+    <string name="alert_slider_mode_rotation_auto">Auto rotate</string>
+    <string name="alert_slider_mode_rotation_0">Portrait</string>
+    <string name="alert_slider_mode_rotation_90">Landscape 90°</string>
+    <string name="alert_slider_mode_rotation_270">Landscape 270°</string>
+    <string name="alert_slider_mode_app_launch">App launch</string>
+
+    <!-- Gaming & Touch category -->
+    <string name="gaming_category_title">Gaming &amp; Touch</string>
     <string name="gaming_category_summary">Extra settings for gamers</string>
+    <string name="game_touch_mode_title">Game touch mode</string>
+    <string name="game_touch_mode_summary">Boost touch sampling rate and responsiveness for gaming</string>
+    <string name="touch_edge_limit_title">Touch edge rejection</string>
+    <string name="touch_edge_limit_summary">Prevent accidental palm and edge touches along screen borders</string>
 
     <!-- Battery category -->
     <string name="battery_category_title">Battery</string>
     <string name="charging_speed_title">Charging speed</string>
-    <string name="charging_speed_summary">Configure charging speed limit</string>
-    <string name="charging_speed_default">Default (40W)</string>
-    <string name="charging_speed_fast">Fast charge (100W)</string>
-    <string name="charging_speed_night">Night mode (10W)</string>
+    <string name="charging_speed_summary">Configure Warp Charge current limit</string>
+    <string name="charging_speed_default">Balanced (~18W)</string>
+    <string name="charging_speed_fast">Warp Charge (30W)</string>
+    <string name="charging_speed_night">Night mode (~10W)</string>
 
-    <!-- Bypass chargings -->
+    <!-- Bypass charging -->
     <string name="bypass_charging_category_title" translatable="false">@string/bypass_charging_title</string>
     <string name="bypass_charging_title">Bypass charging</string>
     <string name="bypass_charging_summary">Supply power directly to the phone</string>
-    <string name="bypass_charging_info_title">Bypass charging supplies power directly to the board, instead of the battery, helping to reduce device heat, when running demanding applications like games.</string>
+    <string name="bypass_charging_info_title">Bypass charging supplies power directly to the board, instead of the battery, helping to reduce device heat when running demanding applications like games.</string>
     <string name="bypass_charging_unavailable">Bypass charging is not supported on this device</string>
     <string name="bypass_charging_enabled">Enabled</string>
     <string name="bypass_charging_disabled">Disabled</string>
-    <string name="bypass_charging_error">It was not possible to change Bypass Charging status. Please, try again later.</string>
+    <string name="bypass_charging_error">It was not possible to change Bypass Charging status. Please try again later.</string>
     <string name="bypass_charging_target_title">Target level</string>
     <string name="bypass_charging_target_summary">Battery will charge until it reaches target level, then bypass charging will be activated.</string>
     <string name="bypass_charging_waiting">Waiting for target level</string>
@@ -89,29 +93,12 @@
     <string name="add_bypass_charging_package_title">Add app to the bypass list</string>
     <string name="bypass_app_monitor_title">Bypass charging monitor service</string>
     <string name="bypass_app_monitor_desc">Checking if bypass charging should be enabled for currently active app</string>
-    <!-- Bypass notification text -->
     <string name="bypass_notif_idle">Status: idle</string>
-    <!-- Global ON -->
-    <string name="bypass_notif_global_on">
-    Status: on&#10;Bypass mode: global
-    </string>
-    <!-- Global WAITING: args = target, current -->
-    <string name="bypass_notif_global_waiting">
-    Status: waiting for target&#10;Target: %1$d%%&#10;Current battery level: %2$d%%&#10;Bypass mode: global
-    </string>
-    <!-- App list present but no bypass app in foreground -->
-    <string name="bypass_notif_waiting_app">
-    Status: waiting for app&#10;Bypass mode: bypass list
-    </string>
-    <!-- App WAITING: args = appLabel, target, current -->
-    <string name="bypass_notif_app_waiting">
-    Status: waiting for target for %1$s&#10;Target: %2$d%%&#10;Current battery level: %3$d%%&#10;Bypass mode: bypass list
-    </string>
-    <!-- App ON: args = appLabel -->
-    <string name="bypass_notif_app_on">
-    Status: on for %1$s&#10;Bypass mode: bypass list
-    </string>
-    <!-- Bypass charging manager notification lines -->
+    <string name="bypass_notif_global_on">Status: on&#10;Bypass mode: global</string>
+    <string name="bypass_notif_global_waiting">Status: waiting for target&#10;Target: %1$d%%&#10;Current battery level: %2$d%%&#10;Bypass mode: global</string>
+    <string name="bypass_notif_waiting_app">Status: waiting for app&#10;Bypass mode: bypass list</string>
+    <string name="bypass_notif_app_waiting">Status: waiting for target for %1$s&#10;Target: %2$d%%&#10;Current battery level: %3$d%%&#10;Bypass mode: bypass list</string>
+    <string name="bypass_notif_app_on">Status: on for %1$s&#10;Bypass mode: bypass list</string>
     <string name="bc_status_on">Status: on</string>
     <string name="bc_status_waiting_for_target">Status: waiting for target</string>
     <string name="bc_status_waiting_for_target_for_app">Status: waiting for target for %1$s</string>
@@ -143,9 +130,6 @@
     <string name="game_bar_stats_display">Stats Display</string>
     <string name="game_bar_fps_enable">FPS</string>
     <string name="game_bar_fps_enable_summary">Show current frames per second</string>
-    <string name="game_bar_fps_method_title">FPS Measurement Method</string>
-    <string name="game_bar_fps_method_select_title">Select FPS Method</string>
-    <string name="game_bar_fps_method_select_summary">Choose between the New API method (default) and Legacy Sysfs</string>
     <string name="game_bar_temp_enable">Battery Temperature</string>
     <string name="game_bar_temp_enable_summary">Show device battery temperature</string>
     <string name="game_bar_cpu_usage_enable">CPU Usage</string>
@@ -239,56 +223,22 @@
     <!-- Display -->
     <string name="display_category_title">Display</string>
 
-    <!-- One-Pulse PWM (Classic) mode -->
-    <string name="onepulse_pwm_mode_title">One-Pulse PWM</string>
-    <string name="onepulse_pwm_mode_summary">Enable One-Pulse (high frequency) PWM to reduce display flicker at mid or high brightness levels</string>
+    <!-- DC Dimming -->
+    <string name="dc_dimming_title">DC Dimming</string>
+    <string name="dc_dimming_summary">Reduce AMOLED screen flicker at low brightness levels</string>
 
     <!-- HBM -->
     <string name="hbm_category_title" translatable="false">@string/hbm_title</string>
     <string name="hbm_title">HBM</string>
     <string name="hbm_summary">High Brightness Mode</string>
     <string name="sunlight_boost_title">Auto sunlight boost</string>
-    <string name="sunlight_boost_summary">Boost to peak panel brightness in direct sunlight (above 40,000 lux), like stock. Releases below 20,000 lux</string>
+    <string name="sunlight_boost_summary">Boost panel brightness in direct sunlight (above 40,000 lux) and release below 20,000 lux</string>
     <string name="hbm_unavailable">High Brightness Mode is not supported on this device</string>
+    <string name="hbm_unavailable_dc_active">DC Dimming is active</string>
     <string name="hbm_warning_title">Warning</string>
-    <string name="hbm_warning_summary">HBM accelerates cumulative panel degradation. So use it only when necessary and for short periods of time.\n</string>
+    <string name="hbm_warning_summary">HBM accelerates cumulative panel degradation. Use it only when necessary and for short periods of time.\n</string>
     <string name="hbm_btn_enable">Enable</string>
     <string name="hbm_warning_dont_show_again">Don\'t show this warning again</string>
-
-    <!-- Refresh Rate Settings -->
-    <string name="refresh_rate_title">Refresh rate</string>
-    <string name="refresh_rate_app_title">Per-App Refresh Rate</string>
-    <string name="refresh_rate_app_summary">Customize refresh rate per application</string>
-    <string name="refresh_rate_settings">Display Refresh Rate</string>
-    <string name="refresh_rate_global_title">Global Refresh Rate</string>
-    <string name="refresh_rate_global_summary">Default refresh rate for all apps</string>
-    <string name="refresh_rate_overrides_title">Per-App Overrides</string>
-    <string name="refresh_rate_app_title_dialog">Select Refresh Rate</string>
-    <string name="no_app_overrides">No app-specific overrides configured</string>
-    <string name="ltpo_title">LTPO (adaptive refresh rate)</string>
-    <string name="ltpo_summary">Allow the panel to self-refresh at low rates (down to 1 Hz) when the screen is idle, saving power</string>
-    <string name="ltpo_tile_label">LTPO</string>
-    <string name="ltpo_tile_description">Toggle adaptive (LTPO) refresh rate</string>
-    <string name="ltpo_adaptive">Adaptive</string>
-    <string name="ltpo_fixed">Fixed</string>
-    <string name="refresh_rate_auto">Auto</string>
-    <string name="refresh_rate_60hz" translatable="false"> 60 Hz</string>
-    <string name="refresh_rate_90hz" translatable="false"> 90 Hz</string>
-    <string name="refresh_rate_120hz" translatable="false">120 Hz</string>
-
-    <!-- HBM/PWM/RefreshRate tile messages -->
-    <string name="hbm_unavailable_pwm_active">PWM is active</string>
-    <string name="refresh_rate_locked_hbm">Locked at 120Hz (HBM)</string>
-
-    <!-- Vibration & Haptics -->
-    <string name="vibration_category_title">Vibration &amp; Haptics</string>
-    <string name="haptic_profile_title">Haptic profile</string>
-    <string name="haptic_profile_summary">Select haptic feedback waveform profile</string>
-    <string name="haptic_profile_op13gentle">OnePlus 13 Gentle (Soft)</string>
-    <string name="haptic_profile_op13crisp">OnePlus 13 Crisp (Stock - Default)</string>
-    <string name="haptic_profile_yaap_gentle">YAAP Gentle</string>
-    <string name="haptic_profile_yaap_crisp">YAAP Crisp</string>
-    <string name="haptic_profile_richtap">RichTap Standard</string>
 
     <!-- Generic -->
     <string name="delete">Delete</string>
@@ -296,5 +246,4 @@
     <string name="add_app">Add Application</string>
     <string name="on">On</string>
     <string name="off">Off</string>
-
 </resources>

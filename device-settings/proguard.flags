@@ -1,3 +1,21 @@
--keep class org.lineageos.device.settings.* {
+-keep class org.lineageos.settings.device.* {
+  *;
+}
+-keep class org.lineageos.settings.device.bypasschrg.* {
+  *;
+}
+-keep class org.lineageos.settings.device.display.* {
+  *;
+}
+-keep class org.lineageos.settings.device.fastcharge.* {
+  *;
+}
+-keep class org.lineageos.settings.device.gamebar.* {
+  *;
+}
+-keep class org.lineageos.settings.device.slider.* {
+  *;
+}
+-keep class org.lineageos.settings.device.preferences.* {
   *;
 }
