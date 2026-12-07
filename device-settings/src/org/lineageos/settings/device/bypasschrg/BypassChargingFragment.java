@@ -12,9 +12,10 @@ import android.widget.ListView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
+
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.device.Constants;
 import org.lineageos.settings.device.R;
@@ -26,7 +27,7 @@ import org.lineageos.settings.device.utils.AppListManager;
 
 import java.util.HashSet;
 
-public class BypassChargingFragment extends PreferenceFragmentCompat {
+public class BypassChargingFragment extends SettingsBasePreferenceFragment {
 
     private static final String BYPASS_CHARGING_ADD_PACKAGES = "bypass_charging_add_packages";
     private static final String BYPASS_CHARGING_APPLICATIONS = "bypass_charging_applications";

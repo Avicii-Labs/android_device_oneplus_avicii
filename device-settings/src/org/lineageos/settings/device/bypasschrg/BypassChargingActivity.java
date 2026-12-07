@@ -17,7 +17,12 @@ public class BypassChargingActivity extends CollapsingToolbarBaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_bypass_charging);
         setTitle(getString(R.string.bypass_charging_title));
+        if (savedInstanceState == null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.content_frame, new BypassChargingFragment())
+                    .commit();
+        }
     }
 }
